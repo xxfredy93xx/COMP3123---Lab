@@ -1,16 +1,53 @@
-# React + Vite
+# 101566804_comp3123_labtest2
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project description
 
-Currently, two official plugins are available:
+For this lab I used what I learned about React, state, effects,
+and API requests to build the weather dashboard. The app loads Torontos
+current weather when it opens and lets users search for another city.
+It displays the temperature, weather conditions, weather icon,
+feels-like temperature, humidity, pressure, and wind speed.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[Live weather dashboard on Vercel](https://101566804comp3123labtest2.vercel.app/)
 
-## React Compiler
+## Weather API
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+I used the OpenWeatherMap Current Weather API for live weather.
+The app requests units and displays temperatures in Celsius.
+React uses an RxJS observable to handle weather requests. I tested
+the deployed weather endpoint in Postman and received a 200 OK response
+for Toronto.
 
-## Expanding the ESLint configuration
+## Local setup
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Open a terminal in the `101566804_comp3123_labtest2` folder.
+2. Run npm install.
+3. Create a `.env.local` file beside `package.json` and add this line,
+   replacing `your_key_here` with your own OpenWeatherMap API key:
+
+   ```env
+   OPENWEATHER_API_KEY=your_key_here
+```
+
+4. Run npm run dev and open the local URL shown in the terminal.
+
+## Screenshots
+
+### Kitchener search
+
+The dashboard displays current weather for Kitchener after a city search.
+
+![Kitchener weather dashboard](screen-shots/kitchener.png)
+
+### Guelph search
+
+Searching for Guelph updates the city and weather details.
+
+![Guelph weather dashboard](screen-shots/guelph.png)
+
+## Notes
+
+I used the sample `weather_api_output.json` provided with the lab to
+understand the response fields. The finished dashboard uses live
+weather data. You can include a country code to narrow the search,
+such as `Kitchener,CA`.
